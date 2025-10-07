@@ -17,9 +17,5 @@ namespace BankSystem
         public string Username { get; private set; }
         public string Password { get; private set; }
         public Account Account { get; private set; }
-        public void Add(Bank bank)
-        {
-            bank.Users.Add(this);
-        }
     }
 }

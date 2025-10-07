@@ -16,7 +16,7 @@ namespace BankSystem
         public string IdNumber { get; private set; }
         public string PhoneNumber { get; private set; }
         public string Address { get; private set; }
-        public Customer(Branch branch, string firstName, string lastName, DateTime birthdate, string idNumber, string phoneNumber, string address)
+        public Customer(Bank bank, Branch branch, string firstName, string lastName, DateTime birthdate, string idNumber, string phoneNumber, string address)
         {
             Branch = branch;
             FirstName = firstName;
@@ -25,15 +25,14 @@ namespace BankSystem
             IdNumber = idNumber;
             PhoneNumber = phoneNumber;
             Address = address;
+            Id = (bank.Customers.Count == 0 ? 1 : bank.Customers.Max(x => x.Id) + 1);
         }
-        public void Add(Bank bank)
-        {
-            bank.Customers.Add(this);
-            this.Id = bank.Customers.Max(x => x.Id) + 1;
-        }
-        public void GetDetail()
-        {
-            Console.WriteLine($"Full Name: [{this.FirstName} {this.LastName}] - ID: [{this.IdNumber}] - BirthDate: [{this.Birthdate}]");
-        }
+
+        public string GetDetail()
+           => $" ID: [{this.IdNumber}] - Full Name: [{this.FirstName} {this.LastName}] - BirthDate: [{this.Birthdate}]";
+        public string GetFullDetail()
+           => $@"{"ID: " + this.Id,-30}{"ID Number: " + this.IdNumber,-30}{"Phone Number: " + this.PhoneNumber,-30}
+{"First Name: " + this.FirstName,-30}{"Birth Date: " + this.Birthdate.ToString("dd/MM/yyyy"),-30}{"Branch: " + this.Branch.Title,-30}
+{"Last Name: " + this.LastName,-30}{"Address: " + this.Address}";
     }
 }

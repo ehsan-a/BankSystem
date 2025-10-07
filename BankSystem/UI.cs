@@ -1,118 +1,95 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
+using static BankSystem.Account;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BankSystem
 {
     internal class UI
     {
-        public static User CurrentUser { get; set; }
-        public static void Login(Bank bank)
+        public static void Run(Bank bank)
         {
-            string username;
-            string password;
-            do
+            bool appRun = true;
+            AuthService.Login(bank);
+            while (appRun)
             {
-                Console.Write("Username: ");
-                username = Console.ReadLine();
-                Console.Write("Password: ");
-                password = Console.ReadLine();
-                if (Service.Login(bank, username, password) != null)
+                Console.Write("MAIN/MANAGEMENT/ [1 - Customer] | [2 - Account] | [3 - Card] | [4 - Transaction] - [5 - EXIT] => ");
+                switch (Console.ReadLine())
                 {
-                    CurrentUser = Service.Login(bank, username, password);
-                    Console.WriteLine($"Wellcome {CurrentUser.Account.Customer.FirstName} {CurrentUser.Account.Customer.LastName}");
+                    case "1":
+                        Console.Write("MANAGEMENT/CUSTOMER/ [1 - Create] | [2 - Update] | [3 - Search] | [4 - BACK] => ");
+                        switch (Console.ReadLine())
+                        {
+                            case "1":
+                                CustomerService.CreateCustomer(bank);
+                                break;
+                            case "2":
+                                break;
+                            case "3":
+                                CustomerService.GetCustomer(bank);
+                                break;
+                            case "4":
+                                break;
+                        }
+                        break;
+                    case "2":
+                        Console.Write("MANAGEMENT/ACCOUNT/ [1 - Create] | [2 - Search] - [3 - Bill] | [4 - BACK] => ");
+                        switch (Console.ReadLine())
+                        {
+                            case "1":
+                                AccountService.CreateAccount(bank);
+                                break;
+                            case "2":
+                                AccountService.GetAccount(bank);
+                                break;
+                            case "3":
+                                break;
+                            case "4":
+                                break;
+                        }
+                        break;
+                    case "3":
+                        Console.Write("MANAGEMENT/CARD/ [1 - Create] | [2 - Update] | [3 - Search] | [4 - BACK] => ");
+                        switch (Console.ReadLine())
+                        {
+                            case "1":
+                                CardService.CreateCard(bank);
+                                break;
+                            case "2":
+                                break;
+                            case "3":
+                                CardService.GetCard(bank);
+                                break;
+                            case "4":
+                                break;
+                        }
+                        break;
+                    case "4":
+                        Console.Write("MANAGEMENT/TRANSACTION/ [1 - Withdraw] | [2 - Deposit] | [3 - Transfer] | [4 - EXIT] => ");
+                        switch (Console.ReadLine())
+                        {
+                            case "1":
+                                TransactionService.Withdraw(bank);
+                                break;
+                            case "2":
+                                TransactionService.Deposit(bank);
+                                break;
+                            case "3":
+                                TransactionService.Transfer(bank);
+                                break;
+                            case "4":
+                                break;
+                        }
+                        break;
+                    case "5":
+                        appRun = false;
+                        break;
                 }
-                else
-                {
-                    Console.WriteLine("Login Error!");
-                }
-            } while (Service.Login(bank, username, password) == null);
-        }
-        public static void CreateCustomer(Bank bank)
-        {
-            string firstName;
-            string lastName;
-            string idNumber;
-            string phone;
-            string address;
-            DateTime birthDate;
-            do
-            {
-                Console.Write("Enter First Name: ");
-                firstName = Console.ReadLine();
-                if (!Service.NameValidate(firstName))
-                    Console.WriteLine("Input Error");
-            } while (!Service.NameValidate(firstName));
-            do
-            {
-                Console.Write("Enter Last Name: ");
-                lastName = Console.ReadLine();
-                if (!Service.NameValidate(lastName))
-                    Console.WriteLine("Input Error");
-            } while (!Service.NameValidate(lastName));
-            Console.Write("Enter BirthDate: ");
-            birthDate = Convert.ToDateTime(Console.ReadLine());
-            do
-            {
-                Console.Write("Enter ID Number: ");
-                idNumber = Console.ReadLine();
-                if (!Service.IdValidate(idNumber))
-                    Console.WriteLine("Input Error");
-            } while (!Service.IdValidate(idNumber));
-            do
-            {
-                Console.Write("Enter Phone Number: ");
-                phone = Console.ReadLine();
-                if (!Service.PhoneValidate(phone))
-                    Console.WriteLine("Input Error");
-            } while (!Service.PhoneValidate(phone));
-            Console.Write("Enter Address: ");
-            address = Console.ReadLine();
-            Service.CreateCustomer(bank, CurrentUser.Account.Branch, firstName, lastName, birthDate, idNumber, phone, address);
-            Console.WriteLine("Successful!");
-        }
-        public static void CreateAccount(Bank bank)
-        {
-            string idNumber;
-            Customer customer = null;
-            Account.AccountType accountType = 0;
-            do
-            {
-                do
-                {
-                    Console.Write("Id Number of Customer: ");
-                    idNumber = Console.ReadLine();
-                    if (!Service.IdValidate(idNumber))
-                        Console.WriteLine("Input Error");
-                } while (!Service.IdValidate(idNumber));
-                if (Service.GetCustomer(bank, idNumber) != null)
-                {
-                    customer = Service.GetCustomer(bank, idNumber);
-                    customer.GetDetail();
-                }
-                else
-                {
-                    Console.WriteLine("No Available!");
-                }
-            } while (Service.GetCustomer(bank, idNumber) == null);
-            Console.WriteLine($"[0]{Account.AccountType.Normal} - [1]{Account.AccountType.Saving} - [2]{Account.AccountType.Box}");
-            Console.Write("Enter Type of Account:");
-            switch (Console.ReadLine())
-            {
-                case "0":
-                    accountType = Account.AccountType.Normal;
-                    break;
-                case "1":
-                    accountType = Account.AccountType.Saving;
-                    break;
-                case "2":
-                    accountType = Account.AccountType.Box;
-                    break;
             }
-            Service.CreateAccount(bank, customer, CurrentUser.Account.Branch, true, accountType);
-            Console.WriteLine("Successful!");
         }
     }
 }

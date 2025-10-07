@@ -19,9 +19,5 @@ namespace BankSystem
             Address = address;
             Phone = phone;
         }
-        public void Add(Bank bank)
-        {
-            bank.Branches.Add(this);
-        }
     }
 }

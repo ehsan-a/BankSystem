@@ -9,24 +9,18 @@ namespace BankSystem
 {
     internal class Transaction
     {
-        public Transaction(int id, bool type, decimal amount, DateTime date, Account debtor, Account creditor)
+        public Transaction(Bank bank, decimal amount, Account debtor, Account creditor)
         {
-            Id = id;
-            Type = type;
             Amount = amount;
-            Date = date;
             Debtor = debtor;
             Creditor = creditor;
+            Id = (bank.Transactions.Count == 0 ? 1 : bank.Transactions.Max(x => x.Id) + 1);
+            Date = DateTime.Now;
         }
         public int Id { get; private set; }
-        public bool Type { get; private set; }
         public decimal Amount { get; private set; }
         public DateTime Date { get; private set; }
-        public Account Debtor { get; private set; } //بدهکار
-        public Account Creditor { get; private set; } //بستانکار
-        public void Add(Bank bank)
-        {
-            bank.Transactions.Add(this);
-        }
+        public Account Debtor { get; private set; }
+        public Account Creditor { get; private set; }
     }
 }
