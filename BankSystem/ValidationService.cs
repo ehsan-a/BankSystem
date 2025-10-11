@@ -24,16 +24,17 @@ namespace BankSystem
             switch (validationType)
             {
                 case ValidationType.Name:
-                    result = (input.FirstOrDefault(x => char.IsDigit(x) || x == ' ') == 0);
+                    //result = (input.FirstOrDefault(x => char.IsDigit(x) || x == ' ') == 0);
+                    result = input.All(x => char.IsLetter(x) && x != ' ');
                     break;
                 case ValidationType.IdNUmber:
-                    result = (input.FirstOrDefault(x => !char.IsDigit(x)) == 0 && input.Length == 10);
+                    result = input.All(x => char.IsDigit(x)) && input.Length == 10;
                     break;
                 case ValidationType.PhoneNumber:
-                    result = (input.FirstOrDefault(x => !char.IsDigit(x)) == 0 && input.Length == 11);
+                    result = input.All(x => char.IsDigit(x)) && input.Length == 11;
                     break;
                 case ValidationType.AccountNumber:
-                    result = (input.FirstOrDefault(x => !char.IsDigit(x)) == 0 && input.Length == 13);
+                    result = input.All(x => char.IsDigit(x)) && input.Length == 13;
                     break;
                 case ValidationType.Date:
                     result = DateTime.TryParse(input, out DateTime date);

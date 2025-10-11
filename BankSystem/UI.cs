@@ -34,6 +34,9 @@ namespace BankSystem
                                 break;
                             case "4":
                                 break;
+                            default:
+                                Console.WriteLine("MANAGEMENT/CUSTOMER/ Out Of Range!");
+                                break;
                         }
                         break;
                     case "2":
@@ -50,6 +53,9 @@ namespace BankSystem
                                 break;
                             case "4":
                                 break;
+                            default:
+                                Console.WriteLine("MANAGEMENT/ACCOUNT/ Out Of Range!");
+                                break;
                         }
                         break;
                     case "3":
@@ -65,6 +71,9 @@ namespace BankSystem
                                 CardService.GetCard(bank);
                                 break;
                             case "4":
+                                break;
+                            default:
+                                Console.WriteLine("MANAGEMENT/CARD/ Out Of Range!");
                                 break;
                         }
                         break;
@@ -83,10 +92,16 @@ namespace BankSystem
                                 break;
                             case "4":
                                 break;
+                            default:
+                                Console.WriteLine("MANAGEMENT/TRANSACTION/ Out Of Range!");
+                                break;
                         }
                         break;
                     case "5":
                         appRun = false;
+                        break;
+                    default:
+                        Console.WriteLine("MAIN/MANAGEMENT/ Out Of Range!");
                         break;
                 }
             }

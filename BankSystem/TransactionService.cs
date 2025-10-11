@@ -14,7 +14,8 @@ namespace BankSystem
             string accountNumber;
             do
             {
-                accountNumber = ValidationService.InputValidation("TRANSACTION/WITHDRAW/ Account Number: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
+                accountNumber = ValidationService.InputValidation("TRANSACTION/WITHDRAW/ Account Number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
+                if (accountNumber == "c") return;
                 if (bank.GetAccountByAccNumber(accountNumber) != null)
                 {
                     account = bank.GetAccountByAccNumber(accountNumber);
@@ -27,11 +28,14 @@ namespace BankSystem
                 }
             } while (bank.GetAccountByAccNumber(accountNumber) == null);
             decimal amount = decimal.Parse(ValidationService.InputValidation("TRANSACTION/WITHDRAW/ Amount: ", "Error : input is incorrect!", ValidationService.ValidationType.Amount));
-
-            Transaction transaction = new Transaction(bank, amount, account, AuthService.CurrentUser.Account);
-            bank.AddTransaction(transaction);
-            Console.WriteLine("TRANSACTION/WITHDRAW/ Regiser Status: [Successfull]");
-            Console.WriteLine(account.GetBalance(bank));
+            if (account.GetBalance(bank) >= amount)
+            {
+                Transaction transaction = new Transaction(amount, account, AuthService.CurrentUser.Account);
+                bank.AddTransaction(transaction);
+                Console.WriteLine("TRANSACTION/WITHDRAW/ Regiser Status: [Successfull]");
+                Console.WriteLine(account.GetBalance(bank));
+            }
+            else Console.WriteLine("Insufficient account balance!");
         }
         public static void Deposit(Bank bank)
         {
@@ -39,7 +43,8 @@ namespace BankSystem
             string accountNumber;
             do
             {
-                accountNumber = ValidationService.InputValidation("TRANSACTION/DEPOSIT/ Account Number: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
+                accountNumber = ValidationService.InputValidation("TRANSACTION/DEPOSIT/ Account Number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
+                if (accountNumber == "c") return;
                 if (bank.GetAccountByAccNumber(accountNumber) != null)
                 {
                     account = bank.GetAccountByAccNumber(accountNumber);
@@ -52,8 +57,7 @@ namespace BankSystem
                 }
             } while (bank.GetAccountByAccNumber(accountNumber) == null);
             decimal amount = decimal.Parse(ValidationService.InputValidation("TRANSACTION/DEPOSIT/ Amount: ", "Error : input is incorrect!", ValidationService.ValidationType.Amount));
-
-            Transaction transaction = new Transaction(bank, amount, AuthService.CurrentUser.Account, account);
+            Transaction transaction = new Transaction(amount, AuthService.CurrentUser.Account, account);
             bank.AddTransaction(transaction);
             Console.WriteLine("TRANSACTION/DEPOSIT/ Regiser Status: [Successfull]");
             Console.WriteLine(account.GetBalance(bank));
@@ -65,7 +69,8 @@ namespace BankSystem
             string accountNumber;
             do
             {
-                accountNumber = ValidationService.InputValidation("TRANSACTION/TRANSFER/ Source Account Number: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
+                accountNumber = ValidationService.InputValidation("TRANSACTION/TRANSFER/ Source Account Number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
+                if (accountNumber == "c") return;
                 if (bank.GetAccountByAccNumber(accountNumber) != null)
                 {
                     sourceAccountNumber = bank.GetAccountByAccNumber(accountNumber);
@@ -92,7 +97,7 @@ namespace BankSystem
                 }
             } while (bank.GetAccountByAccNumber(accountNumber) == null);
             decimal amount = decimal.Parse(ValidationService.InputValidation("TRANSACTION/TRANSFER/ Amount: ", "Error : input is incorrect!", ValidationService.ValidationType.Amount));
-            Transaction transaction = new Transaction(bank, amount, sourceAccountNumber, destinationAccountNumber);
+            Transaction transaction = new Transaction(amount, sourceAccountNumber, destinationAccountNumber);
             bank.AddTransaction(transaction);
             Console.WriteLine("TRANSACTION/TRANSFER/ Regiser Status: [Successfull]");
             Console.WriteLine(sourceAccountNumber.GetBalance(bank));

@@ -33,6 +33,6 @@ namespace BankSystem
         public Customer GetCustomerByIdNumber(string idNumber) => Customers.FirstOrDefault(x => x.IdNumber == idNumber);
         public Account GetAccountByAccNumber(string AccNumber) => Accounts.FirstOrDefault(x => x.Number == AccNumber);
         public Card GetCardByAccount(Account account) => Cards.FirstOrDefault(x => x.Account == account);
-        public Card GetCardByIdNmber(string idNumber) => Cards.FirstOrDefault(x => x.Account.Customer.IdNumber == idNumber);
+        public IEnumerable<Card> GetCardByIdNmber(string idNumber) => Cards.Where(x => x.Account.Customer.IdNumber == idNumber);
     }
 }

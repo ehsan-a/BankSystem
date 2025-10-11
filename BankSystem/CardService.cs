@@ -14,7 +14,8 @@ namespace BankSystem
             string accountNumber;
             do
             {
-                accountNumber = ValidationService.InputValidation("CARD/CREATE/ Account Number: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
+                accountNumber = ValidationService.InputValidation("CARD/CREATE/ Account Number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
+                if (accountNumber == "c") return;
                 if (bank.GetAccountByAccNumber(accountNumber) != null)
                 {
                     account = bank.GetAccountByAccNumber(accountNumber);
@@ -25,22 +26,32 @@ namespace BankSystem
                     Console.WriteLine("CARD/CREATE/ No record found!");
                 }
             } while (bank.GetAccountByAccNumber(accountNumber) == null);
-            Card card = new Card(bank, account);
-            Console.WriteLine(card.GetFullDetail());
-            bank.AddCard(card);
-            Console.WriteLine("CARD/CREATE/ Regiser Status: [Successfull]");
+            if (bank.GetCardByAccount(account) != null)
+            {
+                Console.WriteLine("Card Available!");
+                return;
+            }
+            else
+            {
+                Card card = new Card(account);
+                Console.WriteLine(card.GetFullDetail());
+                bank.AddCard(card);
+                Console.WriteLine("CARD/CREATE/ Regiser Status: [Successfull]");
+            }
         }
         public static void GetCard(Bank bank)
         {
             string idNumber;
-            Card card = null;
             do
             {
-                idNumber = ValidationService.InputValidation("CARD/SEARCH/ Customer ID number: ", "Error : input is incorrect!", ValidationService.ValidationType.IdNUmber);
+                idNumber = ValidationService.InputValidation("CARD/SEARCH/ Customer ID number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.IdNUmber);
+                if (idNumber == "c") return;
                 if (bank.GetCardByIdNmber(idNumber) != null)
                 {
-                    card = bank.GetCardByIdNmber(idNumber);
-                    Console.WriteLine(card.GetFullDetail());
+                    foreach (var item in bank.GetCardByIdNmber(idNumber))
+                    {
+                        Console.WriteLine(item.GetFullDetail());
+                    }
                 }
                 else
                 {

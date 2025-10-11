@@ -15,7 +15,8 @@ namespace BankSystem
             Account.AccountType accountType = 0;
             do
             {
-                idNumber = ValidationService.InputValidation("ACCOUNT/CREATE/ Customer ID number: ", "Error : input is incorrect!", ValidationService.ValidationType.IdNUmber);
+                idNumber = ValidationService.InputValidation("ACCOUNT/CREATE/ Customer ID number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.IdNUmber);
+                if (idNumber == "c") return;
                 if (bank.GetCustomerByIdNumber(idNumber) != null)
                 {
                     customer = bank.GetCustomerByIdNumber(idNumber);
@@ -39,7 +40,7 @@ namespace BankSystem
                     accountType = Account.AccountType.Box;
                     break;
             }
-            Account account = new Account(bank, customer, AuthService.CurrentUser.Account.Branch, true, accountType);
+            Account account = new Account(customer, AuthService.CurrentUser.Account.Branch, true, accountType);
             Console.WriteLine(account.GetFullDetail());
             bank.AddAccount(account);
             Console.WriteLine("ACCOUNT/CREATE/ Regiser Status: [Successfull]");
@@ -50,7 +51,8 @@ namespace BankSystem
             Account account = null;
             do
             {
-                accountNumber = ValidationService.InputValidation("ACCOUNT/SEARCH/ Account number: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
+                accountNumber = ValidationService.InputValidation("ACCOUNT/SEARCH/ Account number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
+                if (accountNumber == "c") return;
                 if (bank.GetAccountByAccNumber(accountNumber) != null)
                 {
                     account = bank.GetAccountByAccNumber(accountNumber);

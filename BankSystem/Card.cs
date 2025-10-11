@@ -15,11 +15,11 @@ namespace BankSystem
         public int Cvv2 { get; private set; }
         public int FirstPassword { get; private set; }
         public int SecondPassword { get; private set; }
-        public Card(Bank bank, Account account)
+        private static string s_nextCardNumber = "6037880000000000";
+        public Card(Account account)
         {
             Account = account;
-            if (bank.Cards.Count == 0) CardNumber = "6037880000000001";
-            else CardNumber = "603788" + (bank.Cards.Max(x => Convert.ToInt32(x.CardNumber.Substring(6, 10))) + 1).ToString().PadLeft(10, '0');
+            CardNumber = s_nextCardNumber = "603788" + (Convert.ToInt32(s_nextCardNumber.Substring(6, 10)) + 1).ToString().PadLeft(10, '0');
             Random random = new Random();
             Cvv2 = random.Next(100, 999);
             FirstPassword = random.Next(1000, 9999);

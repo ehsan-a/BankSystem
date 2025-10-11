@@ -16,7 +16,8 @@ namespace BankSystem
         public string IdNumber { get; private set; }
         public string PhoneNumber { get; private set; }
         public string Address { get; private set; }
-        public Customer(Bank bank, Branch branch, string firstName, string lastName, DateTime birthdate, string idNumber, string phoneNumber, string address)
+        private static int s_nextId = 0;
+        public Customer(Branch branch, string firstName, string lastName, DateTime birthdate, string idNumber, string phoneNumber, string address)
         {
             Branch = branch;
             FirstName = firstName;
@@ -25,9 +26,8 @@ namespace BankSystem
             IdNumber = idNumber;
             PhoneNumber = phoneNumber;
             Address = address;
-            Id = (bank.Customers.Count == 0 ? 1 : bank.Customers.Max(x => x.Id) + 1);
+            Id = ++s_nextId;
         }
-
         public string GetDetail()
            => $" ID: [{this.IdNumber}] - Full Name: [{this.FirstName} {this.LastName}] - BirthDate: [{this.Birthdate}]";
         public string GetFullDetail()

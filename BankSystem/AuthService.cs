@@ -21,9 +21,10 @@ namespace BankSystem
                 username = Console.ReadLine();
                 Console.Write("Password: ");
                 password = Console.ReadLine();
-                if (Login(bank, username, password) != null)
+                var user = Login(bank, username, password);
+                if (user != null)
                 {
-                    CurrentUser = Login(bank, username, password);
+                    CurrentUser = user;
                     Console.WriteLine($"Wellcome {CurrentUser.Account.Customer.FirstName} {CurrentUser.Account.Customer.LastName}");
                 }
                 else
