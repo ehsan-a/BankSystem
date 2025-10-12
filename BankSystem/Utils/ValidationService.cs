@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BankSystem
+namespace BankSystem.Utils
 {
     internal class ValidationService
     {
@@ -39,10 +39,10 @@ namespace BankSystem
                     result = DateTime.TryParse(input, out DateTime date);
                     break;
                 case ValidationType.Address:
-                    result = (input.Length < 5 ? false : true);
+                    result = input.Length < 5 ? false : true;
                     break;
                 case ValidationType.Amount:
-                    if (decimal.TryParse(input, out decimal amount)) result = (amount > 0);
+                    if (decimal.TryParse(input, out decimal amount)) result = amount > 0;
                     break;
             }
             return result;

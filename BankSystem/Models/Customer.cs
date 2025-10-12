@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BankSystem
+namespace BankSystem.Models
 {
     internal class Customer
     {
@@ -29,10 +29,10 @@ namespace BankSystem
             Id = ++s_nextId;
         }
         public string GetDetail()
-           => $" ID: [{this.IdNumber}] - Full Name: [{this.FirstName} {this.LastName}] - BirthDate: [{this.Birthdate}]";
+           => $" ID: [{IdNumber}] - Full Name: [{FirstName} {LastName}] - BirthDate: [{Birthdate}]";
         public string GetFullDetail()
-           => $@"{"ID: " + this.Id,-30}{"ID Number: " + this.IdNumber,-30}{"Phone Number: " + this.PhoneNumber,-30}
-{"First Name: " + this.FirstName,-30}{"Birth Date: " + this.Birthdate.ToString("dd/MM/yyyy"),-30}{"Branch: " + this.Branch.Title,-30}
-{"Last Name: " + this.LastName,-30}{"Address: " + this.Address}";
+           => $@"{"ID: " + Id,-30}{"ID Number: " + IdNumber,-30}{"Phone Number: " + PhoneNumber,-30}
+{"First Name: " + FirstName,-30}{"Birth Date: " + Birthdate.ToString("dd/MM/yyyy"),-30}{"Branch: " + Branch.Title,-30}
+{"Last Name: " + LastName,-30}{"Address: " + Address}";
     }
 }

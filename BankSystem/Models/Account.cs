@@ -6,7 +6,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BankSystem
+namespace BankSystem.Models
 {
     internal class Account
     {
@@ -29,12 +29,11 @@ namespace BankSystem
             Sheba = "IR808888" + Number.ToString().PadLeft(10, '0');
             OpeningDate = DateTime.Now;
         }
-        public decimal GetBalance(Bank bank) => bank.Transactions.Sum(x => x.Creditor == this ? x.Amount : x.Debtor == this ? -x.Amount : 0);
         public string GetDetail()
-        => $"{this.Customer.FirstName} {this.Customer.LastName} - {this.Number} - {this.Status} - {this.Type}";
+        => $"{Customer.FirstName} {Customer.LastName} - {Number} - {Status} - {Type}";
         public string GetFullDetail()
-           => $@"{"Customer ID: " + Customer.Id,-30}{"Opening Date: " + OpeningDate,-40}{"Type: " + this.Type,-30}
-{"First Name: " + Customer.FirstName,-30}{"Number: " + this.Number,-40}{"Branch: " + this.Branch.Title,-30}
-{"Last Name: " + Customer.LastName,-30}{"Sheba: " + this.Sheba,-40}{"Status: " + this.Status,-30}";
+           => $@"{"Customer ID: " + Customer.Id,-30}{"Opening Date: " + OpeningDate,-40}{"Type: " + Type,-30}
+{"First Name: " + Customer.FirstName,-30}{"Number: " + Number,-40}{"Branch: " + Branch.Title,-30}
+{"Last Name: " + Customer.LastName,-30}{"Sheba: " + Sheba,-40}{"Status: " + Status,-30}";
     }
 }

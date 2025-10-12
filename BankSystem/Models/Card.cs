@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BankSystem
+namespace BankSystem.Models
 {
     internal class Card
     {
@@ -29,16 +29,16 @@ namespace BankSystem
         }
         public void GetDetail()
         {
-            Console.WriteLine(this.Account.Customer.FirstName + " " + this.Account.Customer.LastName);
-            Console.WriteLine(this.CardNumber);
-            Console.WriteLine(this.ExpDate);
-            Console.WriteLine(this.Cvv2);
-            Console.WriteLine(this.FirstPassword);
-            Console.WriteLine(this.SecondPassword);
+            Console.WriteLine(Account.Customer.FirstName + " " + Account.Customer.LastName);
+            Console.WriteLine(CardNumber);
+            Console.WriteLine(ExpDate);
+            Console.WriteLine(Cvv2);
+            Console.WriteLine(FirstPassword);
+            Console.WriteLine(SecondPassword);
         }
         public string GetFullDetail()
-           => $@"{"First Name: " + Account.Customer.FirstName,-30}{"Account Number: " + Account.Number,-40}{"CVV2 : " + this.Cvv2,-30}
-{"Last Name: " + Account.Customer.LastName,-30}{"Card Number: " + this.CardNumber,-40}{"First Password: " + this.FirstPassword,-30}
-{"EXP Date: " + this.ExpDate.ToString("MM/yyyy"),-30}{"Sheba: " + Account.Sheba,-40}{"Second Password: " + this.FirstPassword,-30}";
+           => $@"{"First Name: " + Account.Customer.FirstName,-30}{"Account Number: " + Account.Number,-40}{"CVV2 : " + Cvv2,-30}
+{"Last Name: " + Account.Customer.LastName,-30}{"Card Number: " + CardNumber,-40}{"First Password: " + FirstPassword,-30}
+{"EXP Date: " + ExpDate.ToString("MM/yyyy"),-30}{"Sheba: " + Account.Sheba,-40}{"Second Password: " + SecondPassword,-30}";
     }
 }
