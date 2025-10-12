@@ -6,30 +6,18 @@ using System.Threading.Tasks;
 
 namespace BankSystem
 {
-    internal class CardService
+    internal class CardService : IService<Card>
     {
-        public static void CreateCard(Bank bank)
+        public Card Create(Bank bank)
         {
-            Account account = null;
-            string accountNumber;
-            do
-            {
-                accountNumber = ValidationService.InputValidation("CARD/CREATE/ Account Number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
-                if (accountNumber == "c") return;
-                if (bank.GetAccountByAccNumber(accountNumber) != null)
-                {
-                    account = bank.GetAccountByAccNumber(accountNumber);
-                    Console.WriteLine(account.GetFullDetail());
-                }
-                else
-                {
-                    Console.WriteLine("CARD/CREATE/ No record found!");
-                }
-            } while (bank.GetAccountByAccNumber(accountNumber) == null);
+            AccountService accountService = new AccountService();
+            Console.WriteLine("CARD/CREATE/ Select Account By Account Number Search:");
+            Account account = accountService.Read(bank);
+            if (account == null) return null;
             if (bank.GetCardByAccount(account) != null)
             {
                 Console.WriteLine("Card Available!");
-                return;
+                return null;
             }
             else
             {
@@ -37,15 +25,16 @@ namespace BankSystem
                 Console.WriteLine(card.GetFullDetail());
                 bank.AddCard(card);
                 Console.WriteLine("CARD/CREATE/ Regiser Status: [Successfull]");
+                return card;
             }
         }
-        public static void GetCard(Bank bank)
+        public IEnumerable<Card> ReadAll(Bank bank)
         {
             string idNumber;
             do
             {
                 idNumber = ValidationService.InputValidation("CARD/SEARCH/ Customer ID number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.IdNUmber);
-                if (idNumber == "c") return;
+                if (idNumber == "c") break;
                 if (bank.GetCardByIdNmber(idNumber) != null)
                 {
                     foreach (var item in bank.GetCardByIdNmber(idNumber))
@@ -58,6 +47,20 @@ namespace BankSystem
                     Console.WriteLine("CARD/SEARCH/ No record found!");
                 }
             } while (bank.GetCardByIdNmber(idNumber) == null);
+            if (idNumber == "c") return null;
+            return bank.GetCardByIdNmber(idNumber);
+        }
+        public Card Update(Bank bank)
+        {
+            return null;
+        }
+        public Card Delete(Bank bank)
+        {
+            return null;
+        }
+        public Card Read(Bank bank)
+        {
+            return null;
         }
     }
 }

@@ -6,27 +6,15 @@ using System.Threading.Tasks;
 
 namespace BankSystem
 {
-    internal class AccountService
+    internal class AccountService : IService<Account>
     {
-        public static void CreateAccount(Bank bank)
+        public Account Create(Bank bank)
         {
-            string idNumber;
-            Customer customer = null;
+            CustomerService customerService = new CustomerService();
+            Console.WriteLine("ACCOUNT/CREATE/ Select Customer By Search ID number:");
+            Customer customer = customerService.Read(bank);
+            if (customer == null) return null;
             Account.AccountType accountType = 0;
-            do
-            {
-                idNumber = ValidationService.InputValidation("ACCOUNT/CREATE/ Customer ID number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.IdNUmber);
-                if (idNumber == "c") return;
-                if (bank.GetCustomerByIdNumber(idNumber) != null)
-                {
-                    customer = bank.GetCustomerByIdNumber(idNumber);
-                    Console.WriteLine(customer.GetFullDetail());
-                }
-                else
-                {
-                    Console.WriteLine("ACCOUNT/CREATE/ No record found!");
-                }
-            } while (bank.GetCustomerByIdNumber(idNumber) == null);
             Console.Write($"ACCOUNT/CREATE/ Account type [0 - {Account.AccountType.Normal}] | [1 - {Account.AccountType.Saving}] | [2 - {Account.AccountType.Box}]:");
             switch (Console.ReadLine())
             {
@@ -44,25 +32,38 @@ namespace BankSystem
             Console.WriteLine(account.GetFullDetail());
             bank.AddAccount(account);
             Console.WriteLine("ACCOUNT/CREATE/ Regiser Status: [Successfull]");
+            return account;
         }
-        public static void GetAccount(Bank bank)
+        public Account Read(Bank bank)
         {
             string accountNumber;
-            Account account = null;
             do
             {
                 accountNumber = ValidationService.InputValidation("ACCOUNT/SEARCH/ Account number [c - Cancel]: ", "Error : input is incorrect!", ValidationService.ValidationType.AccountNumber);
-                if (accountNumber == "c") return;
-                if (bank.GetAccountByAccNumber(accountNumber) != null)
-                {
-                    account = bank.GetAccountByAccNumber(accountNumber);
-                    Console.WriteLine(account.GetFullDetail());
-                }
-                else
+                if (accountNumber == "c") break;
+                if (bank.GetAccountByAccNumber(accountNumber) == null)
                 {
                     Console.WriteLine("ACCOUNT/SEARCH/ No record found!");
+
                 }
             } while (bank.GetAccountByAccNumber(accountNumber) == null);
+            if (accountNumber == "c") return null;
+            Account account = bank.GetAccountByAccNumber(accountNumber);
+            Console.WriteLine(account.GetFullDetail());
+            Console.WriteLine($"Balance: {account.GetBalance(bank)}");
+            return account;
+        }
+        public Account Update(Bank bank)
+        {
+            return null;
+        }
+        public Account Delete(Bank bank)
+        {
+            return null;
+        }
+        public IEnumerable<Account> ReadAll(Bank bank)
+        {
+            return null;
         }
     }
 }

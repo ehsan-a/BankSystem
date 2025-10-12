@@ -11,8 +11,13 @@ namespace BankSystem
 {
     internal class UI
     {
+
         public static void Run(Bank bank)
         {
+            AccountService accountService = new AccountService();
+            CardService cardService = new CardService();
+            CustomerService customerService = new CustomerService();
+            TransactionService transactionService = new TransactionService();
             bool appRun = true;
             AuthService.Login(bank);
             while (appRun)
@@ -25,12 +30,12 @@ namespace BankSystem
                         switch (Console.ReadLine())
                         {
                             case "1":
-                                CustomerService.CreateCustomer(bank);
+                                customerService.Create(bank);
                                 break;
                             case "2":
                                 break;
                             case "3":
-                                CustomerService.GetCustomer(bank);
+                                customerService.Read(bank);
                                 break;
                             case "4":
                                 break;
@@ -44,10 +49,10 @@ namespace BankSystem
                         switch (Console.ReadLine())
                         {
                             case "1":
-                                AccountService.CreateAccount(bank);
+                                accountService.Create(bank);
                                 break;
                             case "2":
-                                AccountService.GetAccount(bank);
+                                accountService.Read(bank);
                                 break;
                             case "3":
                                 break;
@@ -63,12 +68,12 @@ namespace BankSystem
                         switch (Console.ReadLine())
                         {
                             case "1":
-                                CardService.CreateCard(bank);
+                                cardService.Create(bank);
                                 break;
                             case "2":
                                 break;
                             case "3":
-                                CardService.GetCard(bank);
+                                cardService.ReadAll(bank);
                                 break;
                             case "4":
                                 break;
@@ -82,13 +87,13 @@ namespace BankSystem
                         switch (Console.ReadLine())
                         {
                             case "1":
-                                TransactionService.Withdraw(bank);
+                                transactionService.Withdraw(bank);
                                 break;
                             case "2":
-                                TransactionService.Deposit(bank);
+                                transactionService.Deposit(bank);
                                 break;
                             case "3":
-                                TransactionService.Transfer(bank);
+                                transactionService.Create(bank);
                                 break;
                             case "4":
                                 break;

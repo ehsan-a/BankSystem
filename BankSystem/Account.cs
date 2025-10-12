@@ -18,7 +18,7 @@ namespace BankSystem
         public bool Status { get; private set; }
         public AccountType Type { get; private set; }
         public DateTime OpeningDate { get; private set; }
-        private static string s_nextAccountNumber = "0".PadLeft(13, '0');
+        private static string s_nextAccountNumber { get; set; } = "0".PadLeft(13, '0');
         public Account(Customer customer, Branch branch, bool status, AccountType type)
         {
             Customer = customer;

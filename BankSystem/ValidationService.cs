@@ -24,7 +24,6 @@ namespace BankSystem
             switch (validationType)
             {
                 case ValidationType.Name:
-                    //result = (input.FirstOrDefault(x => char.IsDigit(x) || x == ' ') == 0);
                     result = input.All(x => char.IsLetter(x) && x != ' ');
                     break;
                 case ValidationType.IdNUmber:
