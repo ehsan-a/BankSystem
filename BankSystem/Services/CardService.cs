@@ -20,6 +20,10 @@ namespace BankSystem.Services
             return card;
         }
         public IEnumerable<Card> ReadAll(string input) => _cards.Where(x => x.Account.Customer.IdNumber == input);
+        public IEnumerable<Card> ReadAll()
+        {
+            return null;
+        }
         public Card Update(Bank bank)
         {
             return null;

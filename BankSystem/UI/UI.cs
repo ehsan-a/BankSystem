@@ -63,7 +63,21 @@ namespace BankSystem.UI
                             case "2":
                                 break;
                             case "3":
-                                customerUI.Read();
+                                Console.Write("CUSTOMER/SEARCH/ [1 - By ID Number] | [2 - *All] | [3 - BACK] => ");
+                                switch (Console.ReadLine())
+                                {
+                                    case "1":
+                                        customerUI.Read();
+                                        break;
+                                    case "2":
+                                        customerUI.ReadAll(transactionService, accountService);
+                                        break;
+                                    case "3":
+                                        break;
+                                    default:
+                                        Console.WriteLine("CUSTOMER/SEARCH/ Out Of Range!");
+                                        break;
+                                }
                                 break;
                             case "4":
                                 break;
@@ -83,6 +97,7 @@ namespace BankSystem.UI
                                 accountUI.Read(transactionService);
                                 break;
                             case "3":
+                                accountUI.GetBill(transactionService);
                                 break;
                             case "4":
                                 break;

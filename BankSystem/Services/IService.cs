@@ -11,7 +11,7 @@ namespace BankSystem.Services
     {
         TOutput Create(TInput input);
         TOutput Read(string input);
-        IEnumerable<TOutput> ReadAll(string input);
+        IEnumerable<TOutput> ReadAll();
         TOutput Update(Bank bank);
         TOutput Delete(Bank bank);
     }

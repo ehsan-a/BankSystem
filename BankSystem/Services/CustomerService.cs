@@ -21,9 +21,9 @@ namespace BankSystem.Services
             return customer;
         }
         public Customer Read(string input) => _customers.FirstOrDefault(x => x.IdNumber == input);
-        public IEnumerable<Customer> ReadAll(string input)
+        public IEnumerable<Customer> ReadAll()
         {
-            return null;
+            return _customers;
         }
         public Customer Delete(Bank bank)
         {

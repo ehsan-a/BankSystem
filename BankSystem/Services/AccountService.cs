@@ -43,9 +43,9 @@ namespace BankSystem.Services
         {
             return null;
         }
-        public IEnumerable<Account> ReadAll(string input)
+        public IEnumerable<Account> ReadAll()
         {
-            return null;
+            return _accounts;
         }
     }
 }

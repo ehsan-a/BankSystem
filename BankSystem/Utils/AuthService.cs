@@ -18,15 +18,15 @@ namespace BankSystem.Utils
             string password;
             do
             {
-                Console.Write("Username: ");
+                Console.Write("SYSTEM/LOGIN/ Username: ");
                 username = Console.ReadLine();
-                Console.Write("Password: ");
+                Console.Write("SYSTEM/LOGIN/ Password: ");
                 password = Console.ReadLine();
                 var user = Login(bank, username, password);
                 if (user != null)
                 {
                     CurrentUser = user;
-                    Console.WriteLine($"Wellcome {CurrentUser.Account.Customer.FirstName} {CurrentUser.Account.Customer.LastName}");
+                    Console.WriteLine($"\nBank System Version [1] - User [{CurrentUser.Account.Customer.FirstName} {CurrentUser.Account.Customer.LastName}] - Branch [{CurrentUser.Account.Branch.Title}]\n");
                 }
                 else
                 {
